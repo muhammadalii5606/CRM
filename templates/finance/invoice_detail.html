@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4" style="background: #0f172a; min-height: 85vh;">
+    
+    <div class="d-flex justify-content-between mb-4 no-print">
+        <h2 style="color: #fff; font-weight: 700;">Kvitansiya Tafsiloti</h2>
+        <div>
+            <button onclick="window.print()" class="btn btn-light me-2">
+                <i class="fas fa-print me-2"></i>Chop etish
+            </button>
+            <a href="{% url 'finance:invoice_list' %}" class="btn btn-outline-secondary">Orqaga</a>
+        </div>
+    </div>
+
+    <div class="card mx-auto" style="max-width: 800px; background: #fff; color: #333; border-radius: 0; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+        <div class="card-body p-5">
+            <div class="d-flex justify-content-between mb-5">
+                <div>
+                    <h1 style="color: #4361ee; font-weight: 800; margin: 0;">ERP SYSTEM</h1>
+                    <p class="text-muted">O'quv Markazi Boshqaruv Tizimi</p>
+                </div>
+                <div class="text-end">
+                    <h4 style="font-weight: 700;">INVOICE</h4>
+                    <p class="mb-0">Nomer: <strong>#{{ invoice.invoice_number }}</strong></p>
+                    <p>Sana: {{ invoice.created_at|date:"d.m.Y" }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-6">
+                    <h6 class="text-muted text-uppercase" style="font-size: 12px; font-weight: 800;">Kimga:</h6>
+                    <h5 style="font-weight: 700;">{{ invoice.student.user.get_full_name }}</h5>
+                    <p class="mb-0">Talaba ID: #{{ invoice.student.student_id }}</p>
+                    <p>{{ invoice.student.user.email }}</p>
+                </div>
+                <div class="col-6 text-end">
+                    <h6 class="text-muted text-uppercase" style="font-size: 12px; font-weight: 800;">To'lov holati:</h6>
+                    {% if invoice.status == 'paid' %}
+                        <h4 style="color: #10b981; font-weight: 700;">TO'LANGAN</h4>
+                    {% else %}
+                        <h4 style="color: #f87171; font-weight: 700;">KUTILMOQDA</h4>
+                    {% endif %}
+                    <p>Oxirgi muddat: {{ invoice.due_date|date:"d.m.Y" }}</p>
+                </div>
+            </div>
+
+            <table class="table mb-5">
+                <thead style="background: #f8fafc;">
+                    <tr>
+                        <th class="py-3">Kurs nomi</th>
+                        <th class="py-3 text-center">Miqdor</th>
+                        <th class="py-3 text-end">Narxi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-4" style="font-weight: 600;">{{ invoice.course.name }}</td>
+                        <td class="py-4 text-center">1 oy</td>
+                        <td class="py-4 text-end" style="font-weight: 700;">{{ invoice.amount|floatformat:0 }} so'm</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="row justify-content-end">
+                <div class="col-5 text-end">
+                    <div class="d-flex justify-content-between border-top pt-3">
+                        <h5 style="font-weight: 800;">Jami:</h5>
+                        <h5 style="color: #4361ee; font-weight: 800;">{{ invoice.amount|floatformat:0 }} so'm</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-5 border-top text-center text-muted">
+                <p style="font-size: 12px;">Xaridingiz uchun rahmat! Muammolar bo'yicha ma'muriyatga murojaat qiling.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .no-print, .sidebar, .navbar { display: none !important; }
+    .container { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+    .card { box-shadow: none !important; border: none !important; }
+    body { background: white !important; }
+}
+</style>
+{% endblock %}

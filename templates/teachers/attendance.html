@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid p-0" style="background: #0f172a; min-height: 85vh; color: white;">
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 style="font-weight: 700;">Davomat: {{ course.name }}</h2>
+            <p style="color: #94a3b8;">Sana: {{ today|date:"d.m.Y" }}</p>
+        </div>
+        <button type="submit" form="attendance-form" class="btn btn-primary px-4" style="border-radius: 12px;">
+            <i class="fas fa-save me-2"></i> Saqlash
+        </button>
+    </div>
+
+    <div class="card" style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; overflow: hidden;">
+        <form id="attendance-form" method="POST">
+            {% csrf_token %}
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                    <thead style="background: #0f172a;">
+                        <tr>
+                            <th class="ps-4 py-3">Talaba</th>
+                            <th class="py-3 text-center">Holat</th>
+                            <th class="py-3">Izoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in enrollments %}
+                        <tr style="border-bottom: 1px solid #334155;">
+                            <td class="ps-4 py-3">
+                                <div style="font-weight: 600;">{{ enrollment.student.user.get_full_name }}</div>
+                                <small style="color: #94a3b8;">ID: {{ enrollment.student.student_id }}</small>
+                            </td>
+                            <td class="text-center py-3">
+                                <div class="btn-group" role="group">
+                                    <input type="radio" class="btn-check" name="status_{{ enrollment.student.id }}" id="p_{{ enrollment.student.id }}" value="present" checked>
+                                    <label class="btn btn-outline-success btn-sm px-3" for="p_{{ enrollment.student.id }}">Keldi</label>
+
+                                    <input type="radio" class="btn-check" name="status_{{ enrollment.student.id }}" id="a_{{ enrollment.student.id }}" value="absent">
+                                    <label class="btn btn-outline-danger btn-sm px-3" for="a_{{ enrollment.student.id }}">Kelmadi</label>
+
+                                    <input type="radio" class="btn-check" name="status_{{ enrollment.student.id }}" id="l_{{ enrollment.student.id }}" value="late">
+                                    <label class="btn btn-outline-warning btn-sm px-3" for="l_{{ enrollment.student.id }}">Kechikdi</label>
+                                </div>
+                            </td>
+                            <td class="pe-4 py-3">
+                                <input type="text" name="note_{{ enrollment.student.id }}" class="form-control form-control-sm" 
+                                       style="background: #0f172a; border-color: #334155; color: white;" placeholder="Izoh...">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

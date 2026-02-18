@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}Kurslar Boshqaruvi{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="color: rgb(250, 246, 246); font-weight: 700;">Kurslar ro'yxati</h2>
+        <a href="{% url 'courses:course_add' %}" class="btn" style="background: #38bdf8; color: #0f172a; font-weight: 600; border-radius: 12px;">
+            <i class="fas fa-plus me-2"></i> Yangi Kurs Qo'shish
+        </a>
+    </div>
+
+    <div class="card main-table-card">
+        <div class="table-responsive">
+            <table class="table table-custom mb-0">
+                <thead>
+                    <tr>
+                        <th>Kurs Nomi</th>
+                        <th>O'qituvchi</th>
+                        <th>Davomiyligi</th>
+                        <th>Narxi</th>
+                        <th>Daraja</th>
+                        <th class="text-end">Amallar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td class="px-4">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <span style="font-weight: 600; color: white;">{{ course.name }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if course.teacher and course.teacher.user %}
+                                <span style="color: #e2e8f0;">{{ course.teacher.user.get_full_name }}</span>
+                            {% else %}
+                                <span style="color: #f59e0b; opacity: 0.8;"><i class="fas fa-exclamation-triangle me-1"></i> Tayinlanmagan</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge badge-duration">{{ course.duration_hours }} soat</span></td>
+                        <td style="color: #38bdf8 !important; font-weight: 700;">{{ course.price }} so'm</td>
+                        <td>
+                            <span class="badge badge-level">{{ course.level }}</span>
+                        </td>
+                        <td class="px-4 text-end">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'courses:course_detail' course.id %}" class="btn-action btn-view">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <form action="{% url 'courses:course_delete' course.id %}" method="POST" class="d-inline" onsubmit="return confirm('O\'chirilsinmi?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-action btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 1. Karta dizayni */
+    .main-table-card {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
+    }
+
+    /* 2. Jadval umumiy stillari */
+    .table-custom {
+        background-color: transparent !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        width: 100% !important;
+        color: #f8fafc !important;
+    }
+
+    /* 3. MUAMMO YECHIMI: Sarlavha (Header) qismi */
+    .table-custom thead {
+        background-color: #0f172a !important; /* TO'Q FON */
+    }
+
+    .table-custom thead th {
+        background-color: #0f172a !important; /* HAR BIR URINGA MAJBURAN BERAMIZ */
+        color: #38bdf8 !important; /* YORQIN KO'K MATN */
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        padding: 18px 15px !important;
+        border: none !important;
+        border-bottom: 2px solid #1e293b !important;
+    }
+
+    /* 4. Tana (Body) qismi */
+    .table-custom tbody td {
+        background-color: transparent !important;
+        padding: 16px 15px !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.5) !important;
+        vertical-align: middle !important;
+    }
+
+    .table-custom tbody tr:hover {
+        background-color: rgba(56, 189, 248, 0.03) !important;
+    }
+
+    /* 5. Qo'shimcha elementlar */
+    .icon-box {
+        width: 35px; height: 35px; 
+        background: rgba(56, 189, 248, 0.1); 
+        color: #38bdf8; 
+        border-radius: 8px; 
+        display: flex; align-items: center; justify-content: center; 
+        margin-right: 12px;
+    }
+
+    .badge-duration {
+        background: rgba(148, 163, 184, 0.1) !important; 
+        color: #94a3b8 !important; 
+        border: 1px solid #334155 !important;
+        padding: 6px 10px !important;
+    }
+
+    .badge-level {
+        background: rgba(16, 185, 129, 0.1) !important; 
+        color: #10b981 !important; 
+        border: 1px solid rgba(16, 185, 129, 0.2) !important;
+        padding: 6px 10px !important;
+    }
+
+    .btn-action {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        border: 1px solid transparent;
+        text-decoration: none;
+    }
+
+    .btn-view { background: rgba(56, 189, 248, 0.1); color: #38bdf8; }
+    .btn-view:hover { background: #38bdf8; color: #0f172a; }
+
+    .btn-delete { background: rgba(248, 113, 113, 0.1); color: #f87171; border: none; }
+    .btn-delete:hover { background: #f87171; color: white; }
+</style>
+{% endblock %}

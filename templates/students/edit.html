@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tahrirlash: {{ student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="edit-student-container">
+    <div class="page-header mb-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-user-edit text-primary"></i> Talaba Ma'lumotlarini Tahrirlash
+                </h1>
+                <p class="text-secondary">ID: {{ student.student_id }} | {{ student.user.get_full_name }}</p>
+            </div>
+            <a href="{% url 'students:student_list' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Orqaga qaytish
+            </a>
+        </div>
+    </div>
+
+    <div class="card-form-wrapper">
+        <form method="post" class="modern-form">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <h4 class="section-title"><i class="fas fa-user"></i> Shaxsiy ma'lumotlar</h4>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Ism</label>
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Familiya</label>
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Username</label>
+                        {{ form.username }}
+                        {{ form.username.errors }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <hr class="form-divider">
+
+            <div class="form-section">
+                <h4 class="section-title"><i class="fas fa-info-circle"></i> O'qish ma'lumotlari</h4>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Talaba ID</label>
+                        {{ form.student_id }}
+                        {{ form.student_id.errors }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Tug'ilgan sana</label>
+                        {{ form.birth_date }}
+                        {{ form.birth_date.errors }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Holati (Status)</label>
+                        {{ form.status }}
+                        {{ form.status.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <hr class="form-divider">
+
+            <div class="form-section">
+                <h4 class="section-title"><i class="fas fa-users-cog"></i> Ota-ona ma'lumotlari</h4>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Ota-onasi ismi</label>
+                        {{ form.parent_name }}
+                        {{ form.parent_name.errors }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Ota-onasi telefoni</label>
+                        {{ form.parent_phone }}
+                        {{ form.parent_phone.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-check-circle"></i> O'zgarishlarni saqlash
+                </button>
+                <a href="{% url 'students:student_detail' student.id %}" class="btn-cancel">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Maxsus stillar Dashboard dizayniga moslashgan */
+    .card-form-wrapper {
+        background: var(--bg-secondary, #1a1c23);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid var(--border, #2e313c);
+    }
+    
+    .section-title {
+        color: #4361ee;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-label {
+        color: var(--text-primary, #ffffff);
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    /* Inputlarni chiroyli qilish */
+    input, select {
+        width: 100%;
+        padding: 10px 15px;
+        background: var(--bg-primary, #111317) !important;
+        border: 1px solid var(--border, #2e313c);
+        border-radius: 8px;
+        color: #fff !important;
+    }
+
+    input:focus {
+        border-color: #4361ee;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+    }
+
+    .form-divider {
+        border-top: 1px solid #2e313c;
+        margin: 25px 0;
+    }
+
+    .btn-save {
+        background: #4361ee;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        background: #3651d4;
+        transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+        background: transparent;
+        color: #64748b;
+        text-decoration: none;
+        padding: 12px 25px;
+        margin-left: 10px;
+    }
+
+    .btn-back {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .text-danger {
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}

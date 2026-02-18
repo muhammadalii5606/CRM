@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid p-4" style="background: #0f172a; min-height: 100vh; color: white;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 style="font-weight: 700; color: #fff;">Ustoz Kabineti</h2>
+            <p style="color: #94a3b8;">Xush kelibsiz, {{ request.user.get_full_name }}!</p>
+        </div>
+        <div class="badge bg-primary p-2 px-3" style="border-radius: 10px;">
+            O'qituvchi
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4" style="background: #1e293b; border: 1px solid #334155; border-radius: 20px;">
+                <h6 style="color: #94a3b8;">Mening guruhlarim</h6>
+                <h2 style="color: #38bdf8; font-weight: 700;">{{ my_courses.count }} ta</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4 style="font-weight: 600; margin-bottom: 20px;">Sizning darslaringiz:</h4>
+        <div class="row g-4">
+            {% for course in my_courses %}
+            <div class="col-md-6">
+                <div class="card h-100" style="background: #1e293b; border: 1px solid #334155; border-radius: 20px;">
+                    <div class="card-body p-4">
+                        <h5 style="color: #fff; font-weight: 600;">{{ course.name }}</h5>
+                        <p style="color: #94a3b8; font-size: 14px;">Talabalar soni: {{ course.enrollments.count }}</p>
+                        <a href="{% url 'teachers:group_attendance' course.id %}" class="btn btn-primary w-100" style="border-radius: 12px;">
+                            <i class="fas fa-check-circle me-2"></i> Davomat qilish
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p style="color: #64748b;">Hozircha sizga guruh biriktirilmagan.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

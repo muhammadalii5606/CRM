@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block title %}Talabalar Ro'yxati{% endblock %}
+{% block page_title %}Talabalar Bazasi{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0" style="background: #0f172a; min-height: 85vh;">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 style="color: #ffffff; font-weight: 700; margin: 0;">
+            <i class="fas fa-user-graduate text-primary me-2"></i> Jami talabalar: {{ students.count }}
+        </h4>
+        <a href="{% url 'students:student_add' %}" class="btn" style="background: #10b981; color: white; border: none; padding: 10px 25px; border-radius: 12px; font-weight: 600; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);">
+            <i class="fas fa-plus me-2"></i> Yangi talaba
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-dismissible fade show" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; margin-bottom: 20px;">
+                <i class="fas fa-info-circle me-2"></i> {{ message }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card" style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0" style="color: #e2e8f0; border-collapse: separate;">
+                <thead>
+                    <tr>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important;">TALABA F.I.SH</th>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important;">KURSI</th>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important;">USTOZ</th>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important;">UY ISHI</th>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important;">ID</th>
+                        <th style="background-color: #0f172a !important; color: #38bdf8 !important; padding: 20px 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border: none !important; text-align: right;">AMALLAR</th>
+                    </tr>
+                </thead>
+                
+                <tbody style="background-color: transparent !important;">
+                    {% for student in students %}
+                    <tr class="student-row" style="border-bottom: 1px solid rgba(51, 65, 85, 0.5); transition: 0.3s; background: transparent !important;">
+                        <td style="padding: 18px 25px; border: none !important; background: transparent !important;">
+                            <div class="d-flex align-items-center">
+                                <div style="width: 35px; height: 35px; background: rgba(56, 189, 248, 0.1); color: #38bdf8; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span style="color: #ffffff; font-weight: 600; font-size: 15px;">
+                                    {{ student.user.get_full_name|default:student.user.username }}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td style="padding: 18px 15px; border: none !important; background: transparent !important;">
+                            {% for enrollment in student.enrollments.all %}
+                                <span class="badge" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); padding: 6px 10px; border-radius: 6px;">
+                                    {{ enrollment.course.name }}
+                                </span>
+                            {% empty %}
+                                <span style="color: #64748b; font-size: 13px;">Kurs yo'q</span>
+                            {% endfor %}
+                        </td>
+
+                        <td style="padding: 18px 15px; border: none !important; background: transparent !important;">
+                            {% for enrollment in student.enrollments.all %}
+                                <div style="color: #cbd5e1; font-size: 14px;">
+                                    <i class="fas fa-chalkboard-teacher me-1" style="opacity: 0.5;"></i>
+                                    {{ enrollment.course.teacher.user.get_full_name|default:"Tayinlanmagan" }}
+                                </div>
+                            {% endfor %}
+                        </td>
+
+                        <td style="padding: 18px 15px; border: none !important; background: transparent !important;">
+                            {% for enrollment in student.enrollments.all %}
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <div class="progress" style="height: 6px; width: 60px; background: #0f172a; border-radius: 10px;">
+                                        <!-- <div class="progress-bar bg-success" style="width: {{ enrollment.progress|default:0 }}%; border-radius: 10px;"></div> -->
+                                    </div>
+                                    <span style="font-size: 11px; color: #10b981; font-weight: 600;">{{ enrollment.progress|default:0 }}%</span>
+                                </div>
+                            {% endfor %}
+                        </td>
+
+                        <td style="padding: 18px 15px; border: none !important; background: transparent !important;">
+                            <span style="color: #94a3b8; font-family: 'Courier New', Courier, monospace; font-weight: 700;">
+                                #{{ student.student_id }}
+                            </span>
+                        </td>
+
+                        <td style="padding: 18px 25px; border: none !important; text-align: right; background: transparent !important;">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'students:student_detail' student.id %}" style="color: #38bdf8; background: rgba(56, 189, 248, 0.1); width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;" title="Ko'rish">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+                                <a href="{% url 'students:student_edit' student.id %}" style="color: #fbbf24; background: rgba(251, 191, 36, 0.1); width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;" title="Tahrirlash">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                <form action="{% url 'students:student_delete' student.id %}" method="POST" onsubmit="return confirm('Talabani o\'chirishni tasdiqlaysizmi?')" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" style="color: #f87171; background: rgba(248, 113, 113, 0.1); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="O'chirish">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5" style="color: #64748b; background: transparent !important;">
+                            Talabalar topilmadi.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Oq fonlarni butunlay o'chirish qoidalari */
+    .table, .table tr, .table td {
+        background-color: transparent !important;
+    }
+    
+    .student-row:hover {
+        background-color: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    .table td, .table th {
+        box-shadow: none !important;
+    }
+
+    /* Tugmalar effekti */
+    a:hover, button:hover {
+        filter: brightness(1.2);
+        transform: translateY(-2px);
+        transition: 0.2s;
+    }
+</style>
+{% endblock %}

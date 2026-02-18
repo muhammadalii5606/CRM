@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Talaba qo'shish{% endblock %}
+{% block page_title %}Yangi Talaba Qo'shish{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="background: #0f172a; min-height: 85vh; padding: 20px;">
+    
+    <div class="card" style="background: #1e293b; border: 1px solid #334155; border-radius: 15px; max-width: 900px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div class="card-header" style="background: rgba(56, 189, 248, 0.05); border-bottom: 1px solid #334155; padding: 20px;">
+            <h5 class="m-0" style="color: #38bdf8; font-weight: 600;">
+                <i class="fas fa-user-plus me-2"></i> Talaba ma'lumotlarini kiriting
+            </h5>
+        </div>
+        
+        <div class="card-body p-4">
+            {% if form.errors %}
+                <div class="alert alert-danger" style="background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); color: #f87171;">
+                    <ul class="mb-0">
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}<li>{{ field|capfirst }}: {{ error }}</li>{% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Ism</label>
+                        <input type="text" name="first_name" class="form-control" 
+                               style="background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px;" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Familiya</label>
+                        <input type="text" name="last_name" class="form-control" 
+                               style="background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px;" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Username</label>
+                        <input type="text" name="username" class="form-control" 
+                               style="background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px;" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Email</label>
+                        <input type="email" name="email" class="form-control" 
+                               style="background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px;" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Talaba ID raqami</label>
+                        {{ form.student_id }}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #94a3b8;">Tug'ilgan sana</label>
+                        {{ form.birth_date }}
+                    </div>
+
+                    <div class="col-md-6">
+    <label class="form-label" style="color: #94a3b8;">Ota-ona ismi (F.I.SH)</label>
+    <input type="text" name="parent_name" class="form-control" 
+           style="background: #0f172a; border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px;" 
+           value="{{ form.parent_name.value|default:'' }}" required>
+</div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" style="color: #38bdf8; font-weight: 600;">Kursga biriktirish</label>
+                        <select name="course" class="form-select" style="background: #0f172a; border: 1px solid #38bdf8; color: #fff; padding: 12px; border-radius: 10px;">
+                            <option value="">Kursni tanlang...</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">{{ course.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-5 d-flex justify-content-end gap-3">
+                    <a href="{% url 'students:student_list' %}" class="btn" style="background: #334155; color: #fff; border-radius: 10px; padding: 10px 25px;">
+                        Bekor qilish
+                    </a>
+                    <button type="submit" class="btn" style="background: #38bdf8; color: #000; font-weight: 600; border-radius: 10px; padding: 10px 30px;">
+                        <i class="fas fa-save me-2"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Formadagi Django widgetlari uchun stil (student_id, birth_date va h.k.) */
+    input[name="student_id"], input[name="birth_date"], input[name="parent_phone"], input[name="parent_name"] {
+        background: #0f172a !important;
+        border: 1px solid #334155 !important;
+        color: #fff !important;
+        padding: 12px !important;
+        border-radius: 10px !important;
+        display: block;
+        width: 100%;
+    }
+    input:focus, select:focus {
+        border-color: #38bdf8 !important;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+</style>
+{% endblock %}

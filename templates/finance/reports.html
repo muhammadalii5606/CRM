@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Moliyaviy hisobotlar{% endblock %}
+{% block page_subtitle %}{{ current_year }}-yil uchun umumiy statistika{% endblock %}
+
+{% block content %}
+<div class="reports-section">
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-success text-white border-0">
+                <div class="card-body">
+                    <h6 class="text-white-50">Jami To'langan</h6>
+                    <h3>{{ status_data.paid }} ta</h3>
+                    <p class="mb-0 small">Muvaffaqiyatli tranzaksiyalar</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark border-0">
+                <div class="card-body">
+                    <h6 class="text-black-50">Kutilmoqda</h6>
+                    <h3>{{ status_data.pending }} ta</h3>
+                    <p class="mb-0 small">Tasdiqlanishi kerak</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white border-0">
+                <div class="card-body">
+                    <h6 class="text-white-50">Muddati o'tgan</h6>
+                    <h3>{{ status_data.overdue }} ta</h3>
+                    <p class="mb-0 small">To'lanmagan schyotlar</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-primary text-white border-0">
+                <div class="card-body">
+                    <h6 class="text-white-50">Jami Hisob-fakturalar</h6>
+                    <h3>{{ status_data.paid|add:status_data.pending|add:status_data.overdue }} ta</h3>
+                    <p class="mb-0 small">Umumiy hujjatlar soni</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark text-white border-secondary">
+        <div class="card-header border-secondary py-3">
+            <h5 class="mb-0"><i class="fas fa-calendar-alt me-2 text-primary"></i> Oylik daromad jadvali</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                    <thead class="text-muted">
+                        <tr>
+                            <th>Oy nomi</th>
+                            <th>Tushum miqdori</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in monthly_data %}
+                        <tr>
+                            <td>{{ data.month }}</td>
+                            <td><strong>{{ data.amount|floatformat:0 }} so'm</strong></td>
+                            <td>
+                                {% if data.amount > 0 %}
+                                    <span class="text-success"><i class="fas fa-arrow-up me-1"></i> Tushum bor</span>
+                                {% else %}
+                                    <span class="text-muted">Ma'lumot yo'q</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card { border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .table td, .table th { padding: 15px; vertical-align: middle; }
+</style>
+{% endblock %}

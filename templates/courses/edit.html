@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="card" style="background: #1e293b !important; border: 1px solid #334155 !important; border-radius: 20px; padding: 30px;">
+        <h3 style="color: white; margin-bottom: 25px;"><i class="fas fa-edit text-warning me-2"></i> Kursni Tahrirlash: {{ course.name }}</h3>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label style="color: #94a3b8; margin-bottom: 8px; display: block;">Kurs Nomi</label>
+                    <input type="text" name="name" value="{{ course.name }}" class="form-control" style="background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; border-radius: 10px;" required>
+                </div>
+                <div class="col-md-6">
+                    <label style="color: #94a3b8; margin-bottom: 8px; display: block;">Kurs Kodi</label>
+                    <input type="text" name="code" value="{{ course.code }}" class="form-control" style="background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; border-radius: 10px;" required>
+                </div>
+                <div class="col-md-4">
+                    <label style="color: #94a3b8; margin-bottom: 8px; display: block;">Narxi (so'm)</label>
+                    <input type="number" name="price" value="{{ course.price|floatformat:0 }}" class="form-control" style="background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; border-radius: 10px;">
+                </div>
+                <div class="col-md-8">
+                    <label style="color: #94a3b8; margin-bottom: 8px; display: block;">O'qituvchi</label>
+                    <select name="teacher" class="form-select" style="background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; border-radius: 10px;">
+                        <option value="">O'qituvchi tanlang...</option>
+                        {% for teacher in teachers %}
+                        <option value="{{ teacher.id }}" {% if course.teacher_id == teacher.id %}selected{% endif %}>
+                            {{ teacher.user.get_full_name|default:teacher.user.username }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 mt-4">
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-warning flex-grow-1" style="padding: 12px; font-weight: 600; border-radius: 10px; color: #0f172a;">O'zgarishlarni Saqlash</button>
+                        <a href="{% url 'courses:course_detail' course.id %}" class="btn btn-outline-secondary" style="padding: 12px; border-radius: 10px; border: 1px solid #334155;">Bekor qilish</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

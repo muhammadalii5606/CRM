@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block page_title %}O'qituvchini Tahrirlash{% endblock %}
+{% block page_subtitle %}{{ teacher.user.get_full_name }} ma'lumotlarini yangilash{% endblock %}
+
+{% block content %}
+<div class="teacher-edit-page">
+    <div class="card bg-dark text-white border-secondary">
+        <div class="card-header border-secondary">
+            <h5 class="mb-0"><i class="fas fa-user-edit me-2 text-primary"></i> Profil ma'lumotlari</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" class="needs-validation">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="alert alert-danger" style="background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #dc3545; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <ul class="mb-0">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h6 class="text-primary mb-3">Shaxsiy ma'lumotlar</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Ism</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Familiya</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            {{ form.username }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            {{ form.email }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <h6 class="text-primary mb-3">Kasbiy ma'lumotlar</h6>
+                        <div class="mb-3">
+                            <label class="form-label">O'qituvchi ID</label>
+                            {{ form.teacher_id }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mutaxassislik</label>
+                            {{ form.specialization }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Ish tajribasi (yil)</label>
+                            {{ form.experience }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Telefon</label>
+                            {{ form.phone }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Maosh</label>
+                                {{ form.salary }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Holat (Status)</label>
+                                {{ form.status }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-secondary mb-4">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'teachers:teacher_list' %}" class="btn btn-outline-secondary">
+                        Bekor qilish
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-label { font-weight: 500; color: #a0aec0; margin-bottom: 5px; display: block; }
+    /* Django form-control klasslarini o'zgartirish */
+    input, select, textarea {
+        background-color: #2d3748 !important;
+        border: 1px solid #4a5568 !important;
+        color: white !important;
+        border-radius: 8px !important;
+        padding: 10px !important;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    input:focus, select:focus {
+        border-color: #4361ee !important;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2) !important;
+    }
+    .alert ul { padding-left: 20px; }
+</style>
+{% endblock %}

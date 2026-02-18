@@ -1,0 +1,563 @@
+{% extends 'base.html' %}
+
+{% block title %}Maktab ERP Platformasi - Bosh sahifa{% endblock %}
+
+{% block page_title %}Xush kelibsiz!{% endblock %}
+{% block page_subtitle %}Maktab boshqaruvi tizimiga xush kelibsiz{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Maktab ERP Platformasi</h1>
+            <p class="hero-description">
+                Talabalar, o'qituvchilar, kurslar va moliyalarni boshqarishning zamonaviy yechimi.
+                Barcha jarayonlarni bir platformada boshqaring.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Tez</h3>
+                    <p>Yuqori unumdorlik</p>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Xavfsiz</h3>
+                    <p>Ma'lumotlaringiz himoyalangan</p>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsive</h3>
+                    <p>Barcha qurilmalarda</p>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Kuchli</h3>
+                    <p>Keng imkoniyatlar</p>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn-primary">
+                    <i class="fas fa-tachometer-alt"></i> Dashboardga o'tish
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Tizimga kirish
+                </a>
+                <a href="{% url 'register' %}" class="btn-secondary">
+                    <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="dashboard-preview">
+                <div class="preview-header">
+                    <div class="preview-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-card">
+                        <div class="preview-stat">
+                            <div class="preview-icon blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4>856</h4>
+                                <p>Talabalar</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-card">
+                        <div class="preview-stat">
+                            <div class="preview-icon green">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div>
+                                <h4>24</h4>
+                                <p>Kurslar</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-table">
+                        <div class="table-header">
+                            <span>So'nggi talabalar</span>
+                        </div>
+                        <div class="table-row">
+                            <span>Ali Valiyev</span>
+                            <span class="badge success">Faol</span>
+                        </div>
+                        <div class="table-row">
+                            <span>Sevinch Qobilova</span>
+                            <span class="badge success">Faol</span>
+                        </div>
+                        <div class="table-row">
+                            <span>Jahongir Ergashov</span>
+                            <span class="badge warning">Kechikkan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="features-section">
+        <h2>Platforma imkoniyatlari</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Talabalar boshqaruvi</h3>
+                <p>Barcha talabalar ma'lumotlarini boshqaring, ro'yxatdan o'tkazish, baholash va monitoring qilish.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon green">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>O'qituvchilar boshqaruvi</h3>
+                <p>O'qituvchilarni boshqarish, ularning dars jadvali, maosh va baholash tizimlari.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon orange">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Kurslar va fanlar</h3>
+                <p>Kurslar yaratish, tahrirlash, ularga talabalarni ro'yxatdan o'tkazish va progressni kuzatish.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>Moliya boshqaruvi</h3>
+                <p>To'lovlarni qabul qilish, hisobotlar, schyot-fakturalar va moliyaviy tahlillar.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon red">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Hisobotlar va analitika</h3>
+                <p>Har qanday ma'lumot bo'yicha hisobotlar, diagrammalar va statistik tahlillar.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon teal">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Dars jadvali</h3>
+                <p>Avtomatik dars jadvalini yaratish, o'zgartirish va boshqarish.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cta-section">
+        <h2>Platformani hoziroq sinab ko'ring!</h2>
+        <p>14 kunlik bepul sinov muddati</p>
+        
+        <div class="cta-buttons">
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="btn-primary btn-large">
+                <i class="fas fa-play-circle"></i> Dashboardni ochish
+            </a>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn-primary btn-large">
+                <i class="fas fa-user-plus"></i> Bepul ro'yxatdan o'tish
+            </a>
+            <a href="{% url 'login' %}" class="btn-secondary btn-large">
+                <i class="fas fa-sign-in-alt"></i> Demo hisobga kirish
+            </a>
+            {% endif %}
+        </div>
+        
+        <div class="demo-credentials">
+            <p><strong>Demo hisob:</strong> demo / demo123</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+    padding: 40px 0;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-description {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.hero-stat {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.hero-stat i {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero-stat.blue i { color: #4361ee; }
+.hero-stat.green i { color: #4cc9f0; }
+.hero-stat.orange i { color: #f72585; }
+.hero-stat.purple i { color: #7209b7; }
+
+.hero-stat h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.hero-stat p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Dashboard Preview */
+.dashboard-preview {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.preview-header {
+    background: var(--bg-primary);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.preview-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.preview-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.preview-dots .red { background: #ff5f56; }
+.preview-dots .yellow { background: #ffbd2e; }
+.preview-dots .green { background: #27ca3f; }
+
+.preview-content {
+    padding: 30px;
+}
+
+.preview-card {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+
+.preview-stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.preview-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+}
+
+.preview-icon.blue { background: #4361ee; }
+.preview-icon.green { background: #4cc9f0; }
+
+.preview-stat h4 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.preview-stat p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 14px;
+}
+
+.preview-table {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.table-header {
+    background: var(--bg-secondary);
+    padding: 15px 20px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.success {
+    background: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+}
+
+.badge.warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+/* Features Section */
+.features-section {
+    margin-bottom: 80px;
+}
+
+.features-section h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: var(--text-primary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+.feature-icon.blue { background: rgba(67, 97, 238, 0.1); color: #4361ee; }
+.feature-icon.green { background: rgba(76, 201, 240, 0.1); color: #4cc9f0; }
+.feature-icon.orange { background: rgba(247, 37, 133, 0.1); color: #f72585; }
+.feature-icon.purple { background: rgba(114, 9, 183, 0.1); color: #7209b7; }
+.feature-icon.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.feature-icon.teal { background: rgba(20, 184, 166, 0.1); color: #14b8a6; }
+
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    padding: 60px;
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(76, 201, 240, 0.1) 100%);
+    border-radius: 24px;
+    margin-bottom: 40px;
+}
+
+.cta-section h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.cta-section p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.btn-large {
+    padding: 18px 40px;
+    font-size: 18px;
+}
+
+.demo-credentials {
+    background: var(--bg-secondary);
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.demo-credentials p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+</style>
+{% endblock %}

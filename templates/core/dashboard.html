@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Maktab statistikasi va monitoring{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Statistik Kartalar -->
+    <div class="stats-container">
+        <div class="stat-card gradient-blue">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Talabalar</h3>
+                <h2>{{ total_students }}</h2>
+                <div class="stat-trend">
+                    <span>Jami ro'yxatdan o'tgan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card gradient-green">
+            <div class="stat-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-info">
+                <h3>O'qituvchilar</h3>
+                <h2>{{ total_teachers }}</h2>
+                <div class="stat-trend">
+                    <span>Faol o'qituvchilar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card gradient-orange">
+            <div class="stat-icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Kurslar</h3>
+                <h2>{{ total_courses }}</h2>
+                <div class="stat-trend">
+                    <span>Aktiv kurslar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card gradient-purple">
+            <div class="stat-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+                <h3>O'rtacha Reyting</h3>
+                <h2>{{ avg_rating }}</h2>
+                <div class="stat-trend">
+                    <span>5 ballik tizimda</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- So'nggi Kurslar -->
+    <div class="courses-section">
+        <div class="section-header">
+            <h3><i class="fas fa-book-open"></i> Faol Kurslar</h3>
+            <a href="{% url 'courses:course_list' %}" class="view-all">
+                Barchasi <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="courses-grid">
+            {% if active_courses %}
+                {% for course in active_courses %}
+                <div class="course-card">
+                    <div class="course-header">
+                        <h4>{{ course.name|truncatechars:30|default:"Kurs nomi" }}</h4>
+                        <span class="course-rating">{{ course.level|slice:":1"|upper|default:"B" }}</span>
+                    </div>
+                    
+                    <div class="course-instructor">
+                        {% if course.teacher and course.teacher.user %}
+                        <img src="https://ui-avatars.com/api/?name={{ course.teacher.user.get_full_name|default:course.teacher.user.username }}&background=4361ee&color=fff" 
+                             alt="{{ course.teacher.user.username }}">
+                        <span>{{ course.teacher.user.get_full_name|default:course.teacher.user.username|truncatechars:20 }}</span>
+                        {% else %}
+                        <i class="fas fa-user-tie"></i>
+                        <span>O'qituvchi tanlanmagan</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="course-stats">
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span>{{ course.duration_hours|default:0 }} soat</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>{{ course.price|default:0|floatformat:0 }} so'm</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <!-- ✅ TO'G'RILANGAN: enrollment_count ni hisoblash -->
+                        {% with enrollment_count=course.enrollment_set.all.count|default:0 %}
+                            {% if enrollment_count > 50 %}
+                                {% widthratio 100 1 100 as progress %}  <!-- 100% -->
+                            {% elif enrollment_count > 0 %}
+                                {% widthratio enrollment_count 50 100 as progress %}  <!-- Hisoblash -->
+                            {% else %}
+                                {% widthratio 50 1 100 as progress %}  <!-- Default 50% -->
+                            {% endif %}
+                            
+                            <div class="progress-bar" style="width: 50%;" data-width="{{ progress|default:50 }}"></div>
+                            <span>{{ enrollment_count }} talaba</span>
+                        {% endwith %}
+                    </div>
+                    
+                    <a href="{% url 'courses:course_detail' course.id %}" class="btn-view-course">
+                        <i class="fas fa-eye"></i> Ko'rish
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-courses">
+                    <i class="fas fa-book-open fa-2x"></i>
+                    <h4>Hozircha kurslar mavjud emas</h4>
+                    <p>Birinchi kursni qo'shing</p>
+                    <a href="{% url 'course_add' %}" class="btn-primary">
+                        <i class="fas fa-plus"></i> Kurs qo'shish
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Oxirgi Talabalar -->
+    <div class="students-section">
+        <div class="section-header">
+            <h3><i class="fas fa-user-graduate"></i> Oxirgi Qo'shilgan Talabalar</h3>
+            <a href="{% url 'students:student_add' %}" class="btn-primary btn-sm">
+                <i class="fas fa-user-plus"></i> Yangi talaba
+            </a>
+        </div>
+        
+        <div class="students-list">
+            {% if top_students %}
+                {% for student in top_students %}
+                <div class="student-item">
+                    <div class="student-avatar">
+                        <img src="https://ui-avatars.com/api/?name={{ student.user.get_full_name|default:student.user.username }}&background=4361ee&color=fff" 
+                             alt="{{ student.user.username }}">
+                    </div>
+                    
+                    <div class="student-info">
+                        <h5>{{ student.user.get_full_name|default:student.user.username }}</h5>
+                        <p class="student-meta">
+                            <span><i class="fas fa-id-card"></i> {{ student.student_id|default:"ID yo'q" }}</span>
+                            <span><i class="fas fa-calendar"></i> {{ student.enrollment_date|date:"d.m.Y"|default:"Sana yo'q" }}</span>
+                        </p>
+                        <span class="student-status {% if student.status == 'active' %}active{% else %}inactive{% endif %}">
+                            {{ student.get_status_display|default:"Noma'lum" }}
+                        </span>
+                    </div>
+                    
+                    <a href="{% url 'students:student_detail' student.id %}" class="btn-profile">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-students">
+                    <i class="fas fa-users fa-2x"></i>
+                    <h4>Hozircha talabalar mavjud emas</h4>
+                    <p>Birinchi talabani qo'shing</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Tezkor Harakatlar -->
+    <div class="quick-actions-section">
+        <div class="section-header">
+            <h3><i class="fas fa-bolt"></i> Tezkor Harakatlar</h3>
+        </div>
+        
+        <div class="quick-actions-grid">
+            <a href="{% url 'courses:course_add' %}" class="action-card">
+                <div class="action-icon blue">
+                    <i class="fas fa-book-medical"></i>
+                </div>
+                <h4>Yangi Kurs</h4>
+                <p>Yangi kurs yaratish</p>
+            </a>
+            
+            <a href="{% url 'students:student_add' %}" class="action-card">
+                <div class="action-icon green">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h4>Yangi Talaba</h4>
+                <p>Talaba qo'shish</p>
+            </a>
+            
+            <a href="{% url 'teachers:teacher_add' %}" class="action-card">
+                <div class="action-icon orange">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h4>Yangi O'qituvchi</h4>
+                <p>O'qituvchi qo'shish</p>
+            </a>
+            
+            <a href="{% url 'finance:invoice_list' %}" class="action-card">
+                <div class="action-icon purple">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h4>To'lov Yaratish</h4>
+                <p>Yangi to'lov schyoti</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Empty states */
+.empty-courses, .empty-students {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 2px dashed var(--border);
+}
+
+.empty-courses i, .empty-students i {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.empty-courses h4, .empty-students h4 {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.empty-courses p, .empty-students p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Student status */
+.student-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.student-status.active {
+    background: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    border: 1px solid #4ade80;
+}
+
+.student-status.inactive {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+/* Student meta */
+.student-meta {
+    display: flex;
+    gap: 15px;
+    margin: 8px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.student-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Quick actions */
+.quick-actions-section {
+    margin-top: 30px;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.action-card {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid var(--border);
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.action-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+}
+
+.action-icon.blue { background: rgba(67, 97, 238, 0.1); color: #4361ee; }
+.action-icon.green { background: rgba(76, 201, 240, 0.1); color: #4cc9f0; }
+.action-icon.orange { background: rgba(247, 37, 133, 0.1); color: #f72585; }
+.action-icon.purple { background: rgba(114, 9, 183, 0.1); color: #7209b7; }
+
+.action-card h4 {
+    margin: 0 0 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.action-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

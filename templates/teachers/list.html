@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid p-0" style="background: #0f172a; min-height: 85vh;">
+    
+    <div class="mb-3">
+        <h6 style="color: #94a3b8; font-weight: 500;">Ustozlar ro'yxati</h6>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="color: #ffffff; font-weight: 700; margin: 0;">Ustozlar Bazasi</h2>
+        <a href="{% url 'teachers:teacher_add' %}" class="btn" style="background: #4361ee; color: white; border-radius: 12px;">
+            <i class="fas fa-plus me-1"></i> Yangi ustoz
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if 'teacher' in message.tags %}
+                <div class="alert alert-dismissible fade show" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px;">
+                    {{ message }}
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        {% for teacher in teachers %}
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+            <div class="card" style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; color: white;">
+                <div class="card-body text-center p-4">
+                    <img src="https://ui-avatars.com/api/?name={{ teacher.user.username }}&background=38bdf8&color=fff" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px;">
+                    <h5 class="mb-1">{{ teacher.user.get_full_name|default:teacher.user.username }}</h5>
+                    <p style="color: #38bdf8; font-size: 13px;">{{ teacher.specialization }}</p>
+
+                    <div style="background: #0f172a; border-radius: 12px; padding: 15px; text-align: left; margin-bottom: 20px;">
+                        <small style="color: #94a3b8; display: block;">ID: <span class="text-white">{{ teacher.teacher_id }}</span></small>
+                        <small style="color: #94a3b8; display: block;">Tajriba: <span class="text-white">{{ teacher.experience }} yil</span></small>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{% url 'teachers:teacher_detail' teacher.id %}" class="btn p-2" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; width: 40px;" title="Profil">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{% url 'teachers:teacher_groups' teacher.id %}" class="btn p-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981; width: 40px;" title="Guruhlar">
+                            <i class="fas fa-users"></i>
+                        </a>
+                        <a href="{% url 'teachers:teacher_edit' teacher.id %}" class="btn p-2" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24; width: 40px;" title="Tahrirlash">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form action="{% url 'teachers:teacher_delete' teacher.id %}" method="POST" class="d-inline" onsubmit="return confirm('Ustoz o\'chiriladi, lekin unga tegishli kurslar va talabalar saqlanib qoladi. Rozimisiz?')">
+                            {% csrf_token %}
+                            <button type="submit" class="btn p-2" style="background: rgba(248, 113, 113, 0.1); color: #f87171; width: 40px;" title="O'chirish">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
