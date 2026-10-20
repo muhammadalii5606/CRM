@@ -1,0 +1,4 @@
+
+# Lokal baza va maxfiy fayllar
+db.sqlite3
+.env
